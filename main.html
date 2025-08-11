@@ -1,0 +1,1740 @@
+<!--
+Happyou -- a template for presentations based on HTML5, CSS, and JavaScript
+Copyright (C) 2019 Johannes Schönke
+https://github.com/h-a-n-n-e-s
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+For further details, see http://www.gnu.org/licenses/
+-->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <!-- Please use UTF-8 encoding in your editor. -->
+  <meta charset='UTF-8'>
+
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <!-- MathJax related stuff, if you do not need it, comment out the lines below.
+MathJax is currently included from an online server.
+If you prefer a local copy, please download https://github.com/mathjax/MathJax/archive/master.zip -->
+  <script type='text/javascript' 
+    src='mathjax.js'>
+    </script>
+
+  <!-- All styles are controlled from template.css, see there for more information. -->
+  <link rel='stylesheet' href='template.css'>
+
+  <!-- Icon and text for the browser tab. -->
+  <link href='logos/Happyou.png' rel='icon'>
+  <title> Eversion </title>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        packages: { '[+]': ['color'] },
+        packages: {'[+]': ['ams']},
+        macros: {
+          clr: ["{\\color{red}#1}", 1]
+        }
+      },
+      loader: {
+        load: ['[tex]/color'],
+        load: ['[tex]/ams']
+
+      }
+    };
+  </script>
+
+
+
+
+
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const latexContents = document.querySelectorAll('.latex-content');
+  
+      latexContents.forEach(function(contentElement) {
+        let content = contentElement.innerHTML;
+  
+        // Replacements for LaTeX-like commands
+        const replacedContent = content
+          .replace(/\\begin\{itemize\}/g, '<ul>')
+          .replace(/\\end\{itemize\}/g, '</ul>')
+          .replace(/\\item/g, '<li>')
+          .replace(/\\end{itemize}>/g, '</ul>');
+  
+        // Set the replaced content back into the element
+        contentElement.innerHTML = replacedContent;
+      });
+  
+      // Re-render MathJax
+      MathJax.typeset();
+    });
+  </script>
+  
+  </script>
+</head>
+
+<body>
+
+  <!-- latex preamble for shortcuts -->
+
+  <div style="display:none">
+    $$
+    %\let\olditem\item
+    %\renewcommand\item{\olditem\justifying}
+
+    \newcommand{\po}{\textsl{p}}
+    \newcommand{\bl}{\textsl{r}}
+
+    \newcommand{\ith}[1]{{#1}^{\scriptscriptstyle\text{th}\mskip-3.75mu}}
+
+    %command definitions
+    \newcommand{\de}{\partial}
+    \newcommand{\R}{\mathbb R}
+    \newcommand{\N}{\mathbb N}
+    \newcommand{\surf}{\mathcal{S}}
+    \newcommand{\fil}{\mathcal{C}}
+    \newcommand{\vc}[1]{\boldsymbol{#1}}
+    \newcommand{\vt}[1]{\mathsf{#1}}
+    \newcommand{\tsp}{\mathsf{T}}
+    \newcommand{\rop}{{\mathsf{L}}}
+    \newcommand{\uop}{{\mathsf{U}}}
+    \newcommand{\rod}{{\mathcal{R}}}
+    \newcommand{\rg}{{\mathsf{SE}(3)}}
+    \newcommand{\ral}{{\mathfrak{se}(3)}}
+    \newcommand{\bch}{{\mathrm{BCH}}}
+
+    \newcommand{\bfa}{\boldsymbol{a}} % bold face letters
+    \newcommand{\bfb}{\boldsymbol{b}}
+    \newcommand{\bfc}{\boldsymbol{c}}
+    \newcommand{\bfd}{\boldsymbol{d}}
+    \newcommand{\bfe}{\boldsymbol{e}}
+    \newcommand{\bff}{\boldsymbol{f}}
+    \newcommand{\bfg}{\boldsymbol{g}}
+    \newcommand{\bfh}{\boldsymbol{h}}
+    \newcommand{\bfi}{\boldsymbol{\imath}}
+    \newcommand{\bfj}{\boldsymbol{\jmath}}
+    \newcommand{\bfl}{\boldsymbol{l}}
+    \newcommand{\bfm}{\boldsymbol{m}}
+    \newcommand{\bfn}{\boldsymbol{n}}
+    \newcommand{\bfo}{\boldsymbol{o}}
+    \newcommand{\bfp}{\boldsymbol{p}}
+    \newcommand{\bfq}{\boldsymbol{q}}
+    \newcommand{\bfr}{\boldsymbol{r}}
+    \newcommand{\bfs}{\boldsymbol{s}}
+    \newcommand{\bft}{\boldsymbol{t}}
+    \newcommand{\bfu}{\boldsymbol{u}}
+    \newcommand{\bfv}{\boldsymbol{v}}
+    \newcommand{\bfw}{\boldsymbol{w}}
+    \newcommand{\bfx}{\boldsymbol{x}}
+    \newcommand{\bfy}{\boldsymbol{y}}
+    \newcommand{\bfk}{\boldsymbol{k}}
+    \newcommand{\bfz}{\boldsymbol{z}}
+
+    \newcommand{\bfA}{\boldsymbol{A}}
+    \newcommand{\bfB}{\boldsymbol{B}}
+    \newcommand{\bfC}{\boldsymbol{C}}
+    \newcommand{\bfD}{\boldsymbol{D}}
+    \newcommand{\bfE}{\boldsymbol{E}}
+    \newcommand{\bfF}{\boldsymbol{F}}
+    \newcommand{\bfG}{\boldsymbol{G}}
+    \newcommand{\bfJ}{\boldsymbol{J}}
+    \newcommand{\bfI}{\boldsymbol{I}}
+    \newcommand{\bfH}{\boldsymbol{H}}
+    \newcommand{\bfK}{\boldsymbol{K}}
+    \newcommand{\bfL}{\boldsymbol{L}}
+    \newcommand{\bfM}{\boldsymbol{M}}
+    \newcommand{\bfN}{\boldsymbol{N}}
+    \newcommand{\bfP}{\boldsymbol{P}}
+    \newcommand{\bfQ}{\boldsymbol{Q}}
+    \newcommand{\bfR}{\boldsymbol{R}}
+    \newcommand{\bfS}{\boldsymbol{S}}
+    \newcommand{\bfT}{\boldsymbol{T}}
+    \newcommand{\bfU}{\boldsymbol{U}}
+    \newcommand{\bfV}{\boldsymbol{V}}
+    \newcommand{\bfW}{\boldsymbol{W}}
+    \newcommand{\bfX}{\boldsymbol{X}}
+
+    \newcommand{\cA}{\mathcal{A}}
+    \newcommand{\cB}{\mathcal{B}}
+    \newcommand{\cC}{\mathcal{C}}
+    \newcommand{\cF}{\mathcal{Fofb}}
+    \newcommand{\cH}{\mathcal{H}}
+    \newcommand{\cM}{\mathcal{M}}
+    \newcommand{\cN}{N_{\scriptstyle{A}}}
+
+    \newcommand{\cO}{\scriptscriptstyle{O}}
+    \newcommand{\cP}{\mathcal{P}}
+    \newcommand{\cS}{\mathcal{S}}
+    \newcommand{\cR}{\mathbb{R}}
+    \newcommand{\cE}{\mathbb{E}}
+    \newcommand{\cV}{\mathbb{V}}
+    \newcommand{\f}{\mathfrak{Fofb}}
+
+
+
+    \newfont{\tenbfsl}{cmbxti9 scaled 1200}% <-- for idem tensor \newcommand{\id}{\mbox{\tenbfsl 1\/}}
+      \newcommand{\zed}{{\bf 0}} \newcommand{\IS}{\mbox{\tenbfsl 1}_{\scriptscriptstyle\calS}}
+      \newcommand{\ID}{\mbox{\tenbfsl 1}_{\scriptscriptstyle\calD}} \newcommand{\bfalpha}{\boldsymbol{\alpha}}
+      \newcommand{\bfbeta}{\boldsymbol{\beta}} \newcommand{\bfkappa}{\boldsymbol{\kappa}}
+      \newcommand{\bftheta}{\boldsymbol{\vartheta}} \newcommand{\bfrho}{\boldsymbol{\varrho}}
+      \newcommand{\bfvarpi}{\boldsymbol{\varpi}} \newcommand{\bfvarphi}{\boldsymbol{\varphi}}
+      \newcommand{\bfsigma}{\boldsymbol{\sigma}} \newcommand{\bfgamma}{\boldsymbol{\gamma}}
+      \newcommand{\bfvarsigma}{\boldsymbol{\varsigma}} \newcommand{\bfxi}{\boldsymbol{\xi}}
+      \newcommand{\bfzeta}{\boldsymbol{\zeta}} \newcommand{\bfeta}{\boldsymbol{\eta}}
+      \newcommand{\bfups}{\boldsymbol{\upsilon}} \newcommand{\bfchi}{\boldsymbol{\chi}}
+      \newcommand{\bfnu}{\boldsymbol{\nu}} \newcommand{\bfomega}{\boldsymbol{\omega}}
+      \newcommand{\bfphi}{\boldsymbol{\phi}}% \newcommand{\bfSigma}{\boldsymbol{\mathit{\Sigma}}}
+      \newcommand{\bfOmega}{\boldsymbol{\mathit{\Omega}}} \newcommand{\bfXi}{\boldsymbol{\mathit{\Xi}}}
+      \newcommand{\bfPi}{\boldsymbol{\mathit{\Pi}}}
+      %\DeclareMathAlphabet{\mathbfsf}{\encodingdefault}{\sfdefault}{bx}{sl} %\newcommand{\tens}[1]{\mathbfsf{#1}}
+      %\newcommand{\bsf}{\tens{f}} 
+      \newcommand{\bszed}{\tens{0}} \newcommand{\pd}[2]{\frac{\partial#1}{\partial#2}}
+      \newcommand{\ode}[2]{\frac{\text{d}#1}{\text{d}#2}} \newcommand{\dv}{\,\textrm{d}v}
+      \newcommand{\da}{\,\textrm{d}a} \newcommand{\ds}{\,\textrm{d}s} \newcommand{\dzeta}{\,\textrm{d}\zeta}
+      \newcommand{\be}{\begin{equation}} \newcommand{\ee}{\end{equation}} \newcommand{\calA}{\mathcal{A}}
+      \newcommand{\calB}{\mathcal{B}} \newcommand{\calC}{\mathcal{C}} \newcommand{\calD}{\mathcal{D}}
+      \newcommand{\calF}{\mathcal{F}} \newcommand{\calG}{\mathcal{G}} \newcommand{\calE}{\mathcal{E}}
+      \newcommand{\calH}{\mathcal{H}} \newcommand{\calI}{\mathcal{I}} \newcommand{\calJ}{\mathcal{J}}
+      \newcommand{\calK}{\mathcal{K}} \newcommand{\cL}{\mathcal{L}} \newcommand{\calL}{\mathcal{L}}
+      \newcommand{\calM}{\mathcal{M}} \newcommand{\calN}{\mathcal{N}} \newcommand{\calO}{\mathcal{O}}
+      \newcommand{\calP}{\mathcal{P}} \newcommand{\calQ}{\mathcal{Q}} \newcommand{\calR}{\mathcal{R}} % calligraphic
+      letters \newcommand{\calS}{\mathcal{S}} \newcommand{\calV}{\mathcal{V}} \newcommand{\calW}{\mathcal{W}}
+      \newcommand{\calX}{\mathcal{X}} \newcommand{\calT}{\mathcal{T}} \newcommand{\dtheta}{\,\text{d}\theta}
+      \newcommand{\dupsilon}{\,\text{d}\upsilon} \newcommand{\deta}{\,\text{d}\eta}
+      \newcommand{\dsigma}{\,\text{d}\sigma} \newcommand{\dvsigma}{\,\text{d}\varsigma} \newcommand{\dcP}{\partial\calP}
+      \newcommand{\bdy}{\calB} \newcommand{\dbdy}{\partial\calB} \newcommand{\gomega}{\Grad\bfomega}
+      \newcommand{\Def}{\vs\stackrel{\rm def}{=}\vs} \newcommand{\trans}{\scriptscriptstyle\mskip-1mu\top\mskip-2mu}
+      \def\cof{\scriptscriptstyle\textsf{C}} \newcommand{\sperp}{\scriptscriptstyle\mskip-2mu\perp\mskip-2mu}
+      \newcommand{\grad}{\hbox{\rm grad}} \newcommand{\xd}{\hbox{\rm div}\mskip2mu} \newcommand{\tr}{\hbox{\rm
+      tr}\mskip2mu} \newcommand{\sym}{\hbox{\rm sym}\mskip2mu} \newcommand{\skw}{\hbox{\rm skw}\mskip2mu}
+      \newcommand{\Grad}{\hbox{\rm grad}\mskip2mu} \newcommand{\Div}{\hbox{\rm div}\mskip2mu}
+      \newcommand{\Curl}{\hbox{\rm curl}\mskip2mu} \newcommand{\C}{\Curl}
+      \newcommand{\grads}{\grad_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\gradd}{\grad_{\scriptscriptstyle\calD}} \newcommand{\divs}{\Div_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\laps}{\triangle_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\DivdB}{\Div_{\mskip-2mu\scriptscriptstyle\partial\calB}}
+      \newcommand{\ddt}{\frac{\textrm{d}}{\textrm{d}t}} \newcommand{\dt}[1]{\frac{\textrm{d}#1}{\textrm{d}t}}
+      \newcommand{\intdP}{\int\limits_{\dcP}} \newcommand{\intP}{\int\limits_{\calP}} \newcommand{\prt}{\calP}
+      \newcommand{\dprt}{\partial\calP} \newcommand{\Tr}{\hbox{\rm tr}\mskip2mu}
+      \newcommand{\tendot}{\mskip1.75mu\raisebox{0.25ex}:\mskip2mu}
+      \newcommand{\threedot}{\mskip1mu\raisebox{0.1ex}.\mskip-5mu\raisebox{0.6ex}.\mskip-5mu\raisebox{1.1ex}.\mskip1mu}
+      \newcommand{\tdB}{\bft_{\scriptscriptstyle\partial\mskip-2mu\bdy}^{\mskip-2mu\text{env}}}
+      \newcommand{\mdB}{\bfm_{\scriptscriptstyle\partial\mskip-2mu\bdy} ^{\mskip-2mu\text{env}}}
+      \newcommand{\pards}[2]{\mbox { $\!\dfrac{ \partial #1 }{ \partial {#2 } }\!$ } }
+      \newcommand{\half}{\textstyle{\frac{1}{2}}} \newcommand{\third}{\textstyle{\frac{1}{3}}}
+      \newcommand{\ep}{\varepsilon} \newcommand{\xt}{(\bfx,t)} \newcommand{\ccdot}{\!\cdot\!}
+      \newcommand{\ctimes}{\!\times\!} \newcommand{\cotimes}{\!\otimes\!}
+      \newcommand{\ts}{\bft_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\ms}{\bfm_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\barts}{\bar{\bft}_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\barms}{\bar{\bfm}_{\mskip-2mu\scriptscriptstyle\calS}} \newcommand{\vs}{\mskip2mu}
+      \newcommand{\vvs}{\mskip1mu} \newfont{\tenbbb}{msbm10}% \newfont{\svnbbb}{msbm8}% %
+      \newcommand{\bbA}{\mbox{\tenbbb A\/}}% \newcommand{\bbB}{\mbox{\tenbbb B\/}}% \newcommand{\bbC}{\mbox{\tenbbb
+      C\/}}% \newcommand{\bbD}{\mbox{\tenbbb D\/}}% \newcommand{\bbE}{\mbox{\tenbbb E\/}}%
+      \newcommand{\bbF}{\mbox{\tenbbb F\/}}% \newcommand{\bbG}{\mbox{\tenbbb G\/}}% \newcommand{\bbH}{\mbox{\tenbbb
+      H\/}}% \newcommand{\bbI}{\mbox{\tenbbb I\/}}% \newcommand{\bbJ}{\mbox{\tenbbb J\/}}%
+      \newcommand{\bbK}{\mbox{\tenbbb K\/}}% \newcommand{\bbL}{\mbox{\tenbbb L\/}}% \newcommand{\bbM}{\mbox{\tenbbb
+      M\/}}% \newcommand{\bbN}{\mbox{\tenbbb N\/}}% \newcommand{\bbO}{\mbox{\tenbbb O\/}}%
+      \newcommand{\bbP}{\mbox{\tenbbb P\/}}% \newcommand{\bbQ}{\mbox{\tenbbb Q\/}}% \newcommand{\bbR}{\mbox{\tenbbb
+      R\/}}% \newcommand{\bbS}{\mbox{\tenbbb S\/}}% \newcommand{\bbT}{\mbox{\tenbbb T\/}}%
+      \newcommand{\bbU}{\mbox{\tenbbb U\/}}% \newcommand{\bbV}{\mbox{\tenbbb V\/}}% \newcommand{\bbW}{\mbox{\tenbbb
+      W\/}}% \newcommand{\bbX}{\mbox{\tenbbb X\/}}% \newcommand{\bbY}{\mbox{\tenbbb Y\/}}%
+      \newcommand{\bbZ}{\mbox{\tenbbb Z\/}}% \newcommand{\sbbG}{\mbox{\svnbbb G\/}}%
+      \newcommand{\bfvarpis}{\bfvarpi_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\bfsigmas}{\bfsigma_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\sigmas}{{\sigma_{\mskip-1mu\scriptscriptstyle\calS\mskip-3mu}}}
+      \newcommand{\zetas}{\xi_{\scriptscriptstyle\calS}} \newcommand{\sigmae}{\sigma_{\rm env}}
+      \newcommand{\xie}{\xi_{\rm env}} \newcommand{\sigmaA}{\sigma_{\scriptscriptstyle\calA_t}}
+      \newcommand{\xiA}{\xi_{\scriptscriptstyle\calA_t}} \newcommand{\xis}{\xi_{\scriptscriptstyle\calS}}
+      \newcommand{\tauc}{\tau_{\scriptscriptstyle\partial\calS}}
+      \newcommand{\varsigmac}{\varsigma_{\scriptscriptstyle\calC}} \newcommand{\Hs}{H_{\scriptscriptstyle\calS}}
+      \newcommand{\Ls}{\bfL_{\scriptscriptstyle\calS}} \newcommand{\atanh}{\mathop{}\!\text{arctanh}}
+      \newcommand{\csqphi}{\cot^2\mskip-4mu\varphi} \renewcommand{\thefootnote}{\fnsymbol{footnote}} $$ </div>
+
+
+
+
+      <!--slides start below-->
+ 
+      <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <!-- The title slide. -->
+      <div id='mainTitle'>
+
+        <!-- Example usage -->
+        <div class='slide' id='current'>
+
+          <h1> Bending and Mobility of unstrechable surfaces</h1>
+          <!-- <h2> This is a Subtitle </h2> -->
+          <br>
+          <h3> Vikash Chaurasia  <br>
+            <object data='logos/dragon_oist.svg' type='image/svg+xml' style='margin-top:0.5em;width:8em'></object><br>
+            <object data='logos/text.svg' type='image/svg+xml' style='width:32em'></object>
+          </h3>
+          <h3> 18 August, 2025 </h3>
+
+        </div>
+
+      </div>
+
+      <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <!-- The frame is shown on all numbered slides.
+It is a footer containing leftCornerText, footerImage, and the slide number on the right -->
+      <div id='frame'>
+
+        <!-- the text displayed in the lower left corner on all numbered slides -->
+        <p id='leftCornerText'> Vikash Chaurasia </p>
+
+        <!-- the image displayed at the bottom on all numbered slides -->
+        <object id='footerImage' data='logos/dragon_oist_text.svg' type='image/svg+xml'></object>
+
+
+      
+        <!-- Below the numbered slides start -->
+        <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+          <p class='title'> Outline </p>
+
+          <!-- Use the columns class to start a column environment. -->
+          <div class='columns'>
+
+            <!-- First column with specified width. -->
+            <div style='width:100%; font-size:0.8em'>
+              <ul>
+                <li>Introduction </li>
+                <li> Courses</li>
+                <li> Research works</li>
+                <li> Research plans at IIT Jodhpur</li>
+                <li> Courses at IIT Jodhpur </li>
+              </ul>
+            </div>
+
+          </div>
+       </div>
+
+       
+
+       <div class="slide">
+        <p class="title"> Introduction </p>
+        <div class="latex-content">
+          <ul style="list-style-type: disc; padding-left: 20px;">
+            <li style="margin-bottom: 15px;">B.Tech and M.Tech (Dual degree) &nbsp;&nbsp; 2007--2011
+              <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px;">
+                <li>Department of Mechanical Engineering, IIT Kanpur</li>
+                <li>M.Tech thesis: &nbsp;On Hamiltonian dynamics of a chain of rigid objects</li>
+              </ul>
+            </li>
+            <li style="margin-bottom: 15px;">Ph.D &nbsp;&nbsp; 2013--2018
+              <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px;">
+                <li>With Prof. Yi-Chao Chen, University of Houston</li>
+                <li>Ph.D thesis: &nbsp;Variational Formulation of Charged Curves Confined to a Sphere</li>
+              </ul>
+            </li>
+            <li style="margin-bottom: 15px;">PostDoctoral Researcher &nbsp;&nbsp; 2018--2024
+              <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px;">
+                <li>With Prof. Eliot Fried Mechanics and Materials Unit, OIST, Japan</li>
+                <li>Research work: Bending and Mobility of unstrechable surfaces</li>
+              </ul>
+            </li>
+            <li>PostDoctoral Researcher &nbsp;&nbsp; 2024-- present
+              <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px;">
+                <li>Department of BioMechanical Engineering, TU Delft, Netherlands</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="slide">
+        <p class="title"> Courses </p>
+        <div class="latex-content">
+          <ul style="list-style-type: disc; padding-left: 20px;">
+            <li style="margin-bottom: 15px;">M.Tech
+              <ul style="font-size: 0.8em; margin-top: 5px; list-style-type: circle; padding-left: 20px;">
+                <li>Introduction to Finite Element Methods</li>
+                <li>Asymptotics and Perturbation Methods</li>
+                <li>Hamiltonian Mechanics and Symplectic Algorithms</li>
+                <li>Introduction to Robotics</li>
+              </ul>
+            </li>
+            <li>Ph.D
+              <ul style="font-size: 0.8em; margin-top: 5px; list-style-type: circle; padding-left: 20px;">
+                <li>Riemannian Geometry</li>
+                <li>Applied Mathematics</li>
+                <li>Variational Methods in Mechanics</li>
+                <li>Mechanics and Physics of Cell</li>
+                <li>Statistical Physics</li>
+                <li>Critical Phenomenon and Phase Transitions</li>
+                <li>Biological Physics</li>
+                <li>Electrodynamics</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+    
+ <!-- slide 11 -->
+
+<!-- slide 11 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Research work
+  </p>
+  <div class='fill' style='left: 20px; position: absolute; top:15%;width: 95%; background: transparent;border: none'>
+    <figure style='margin: 0; background: transparent;border: none; position: relative;'>
+        <img src='images/deformation_presentation.png'
+            style='width: 100%; background: transparent; border: none;'>
+
+        <!-- SVG for the white arrow -->
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Arrow Line -->
+            <line x1="260" y1="550" x2="700" y2="550" stroke="white" stroke-width="4" marker-end="url(#arrowhead)" />
+
+            <!-- Arrowhead Marker -->
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                    <polygon points="0 0, 12 3.5, 0 7" fill="white" />
+                </marker>
+            </defs>
+
+            <!-- Text under the arrow -->
+            <text x="100" y="150" fill="white" font-size="40" text-anchor="middle">reference configuration</text>
+            <text x="470" y="650" fill="white" font-size="40" text-anchor="middle">isometric deformation</text>
+            <text x="1200" y="1000" fill="white" font-size="40" text-anchor="middle">deformed deformation</text>
+        </svg>
+    </figure>
+  </div>
+</div>
+
+
+
+<!-- slide 4 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Parameterization</p>
+
+  <!-- Use the columns class to start a column environment. -->
+  <div class='columns'>
+
+    <!-- First column with specified width. -->
+    <div style='width:60%; font-size:0.8em'>
+
+      <div class="latex-content">
+      \begin{itemize}
+      \item parameterization:
+      <br>
+      <br>
+      \(
+       {\hat\bfx(s,\upsilon)
+      =s\bfe_1+\upsilon\mskip-1mu \bff(s)
+       }
+       \)
+      \item  rulings:
+      <br>
+      <br>
+      \(
+       { 
+      \bff(s)=\cos\frac{2\pi s}{p}\bfe_2+\sin\frac{2\pi s}{p}\bfe_3
+       }\)
+        \item parameter set:
+        <br>
+        <br>
+          
+        \(
+       { 
+      R=\{(s,\upsilon):0\le s\le\ell,-a\le\upsilon\le a\}}
+      \)
+      \item  number of turns:
+      <br>
+      <br>
+      \(
+      \boxed{ 
+      \nu=\frac{\ell}{|p|}>0}
+      \)
+         
+       \end{itemize}
+      
+      </div>
+
+    </div>
+
+    <div class='fill'>
+      <figure style="width: 100%; transform: rotate(270deg); transform-origin: center;">
+        <img src="images/helicoid_rev2.png" style="width: 85%;">
+         
+    </figure>
+    
+    </div>
+
+  </div>
+
+</div>
+
+
+
+    <!-- slide 4 -->
+    <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <p class='title'>Parameterization of a deformed band</p>
+
+      <!-- Use the columns class to start a column environment. -->
+      <div class='columns' style="display: flex; width: 100%;">
+
+  
+        <!-- First column with specified width. -->
+        <div style="width: 60%; font-size: 0.8em; padding-right: 10px;">
+
+          <div class="latex-content">
+            \begin{itemize}
+            \item ruled band 
+            $$
+            \boxed{\hat\bfy(s,\upsilon)= \bfd(s)+\upsilon\bfg(s),
+            \qquad
+            (s,\upsilon)\in R}, 
+             $$
+           where \(\bfd\) parameterizes the midline \(\cC\) and \(\bfg\) parameterizes the rulings. 
+              \end{itemize}
+          
+          </div>
+
+        </div>
+
+         <!-- Right column with figure -->
+    <div style="width: 40%; display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+      <div class='fill' style="height: 400px;">
+        <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+          <img src="images/band_open.png" style="width: 85%; max-height: 100%;">
+        </figure>
+      </div>
+    </div>
+
+      </div>
+    
+    </div>
+<!-- slide 4 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'>Consequences of isometric deformation</p>
+
+  <!-- Use a single columns class with flexbox -->
+  <div class='columns' style="display: flex; width: 100%;">
+
+    <!-- Left column with equations -->
+    <div style="width: 60%; font-size: 0.8em; padding-right: 10px;">
+      <div class="latex-content">
+        \begin{itemize}
+        \item midline \(\cC\) is a curve of uniform torsion 
+        <br>
+         $$\boxed{\tau = \frac{2\pi}{p}} \implies 
+         \boxed{ \bfd(s )= \frac{p}{2\pi}\int_0^s\bfb \times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma} $$
+        \item rulings of the strip \(\cB\) coincides with binormal \(\bfb\) of the Frenet frame of \(\cC\):
+        $$\boxed{\bfg = \bfb}$$
+        \end{itemize}
+      </div>
+    </div>
+
+    <!-- Right column with figure -->
+    <div style="width: 40%; display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+      <div class='fill' style="height: 400px;">
+        <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+          <img src="images/band_open.png" style="width: 85%; max-height: 100%;">
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<!-- slide 4 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'>Consequences of isometric deformation </p>
+
+  <!-- Use the columns class to start a column environment. -->
+  <!-- Use a single columns class with flexbox -->
+  <div class='columns' style="display: flex; width: 100%;">
+
+    <!-- Left column with equations -->
+    <div style="width: 60%; font-size: 0.8em; padding-right: 10px;">
+      <div class="latex-content">
+        \begin{itemize}
+        \item midline \(\cC\) is a curve of uniform torsion 
+        <br>
+         $$\boxed{\tau = \frac{2\pi}{p}} \implies 
+         \boxed{ \bfd(s )= \frac{p}{2\pi}\int_0^s\bfb \times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma} $$
+        \item rulings of the strip \(\cB\) coincides with binormal \(\bfb\) of the Frenet frame of \(\cC\):
+        $$\boxed{\bfg = \bfb}$$
+        \item parameterization of \(\cB\):
+       
+        $$
+        \boxed{\hat\bfy(s,\upsilon)= \frac{p}{2\pi}\int_0^s\bfb \times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma+\upsilon\bfb(s),
+        \qquad
+        (s,\upsilon)\in R}
+         $$
+      
+        where \(\bfb\) must satisfy
+        $$
+        \boxed{
+        |\bfb| = 1, \qquad \left|\pd{\bfb}{s}\right| = \frac{2\pi}{|p|}.}
+         $$
+          \end{itemize}
+      </div>
+    </div>
+
+    
+    <!-- Right column with figure -->
+    <div style="width: 40%; display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+      <div class='fill' style="height: 400px;">
+        <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+          <img src="images/band_open.png" style="width: 85%; max-height: 100%;">
+        </figure>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+
+    <!-- slide 4 -->
+    <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <p class='title'>Consequences of isometric deformation and closure
+
+      </p>
+
+      <!-- Use the columns class to start a column environment. -->
+      <div class='columns'>
+
+        <!-- First column with specified width. -->
+        <div style='width:60%; font-size:0.8em'>
+
+          <div class="latex-content">
+            \begin{itemize}
+            \item matching of terminal rulings 
+            $$\bfb(0) = \pm \bfb (\ell),$$ 
+            where \( + \) for orientable and \( - \) for nonorientable bands
+            \item  smoothly closing midline:
+            $$\bfd(0) = \bfd(\ell) \implies \int_0^\ell\bfb \times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma = \bf0$$
+            $$\left.\pd{\bfd}{s}\right|_{s=0} =\left.\pd{\bfd}{s}\right|_{s=\ell} \implies \left.\pd{\bfb}{s}\right|_{s=0} = \pm\left.\pd{\bfb}{s}\right|_{s=\ell}$$
+          
+           
+              \end{itemize} 
+          
+          </div>
+
+        </div>
+
+          <!-- Right column with figure -->
+    <div style="width: 40%; display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+      <div class='fill' style="height: 400px;">
+        <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+          <img src="images/n3_nobg.png" style="width: 85%; max-height: 100%;">
+        </figure>
+      </div>
+    </div>
+
+      </div>
+    
+    </div>
+
+
+
+    <!-- slide 4 -->
+    <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <p class='title'>Complete kinematical description of a band 
+
+      </p>
+
+       <!-- Use the columns class to start a column environment. -->
+  <!-- Use a single columns class with flexbox -->
+  <div class='columns' style="display: flex; width: 100%;">
+
+    <!-- Left column with equations -->
+    <div style="width: 60%; font-size: 0.8em; padding-right: 10px;">
+      <div class="latex-content">
+            \begin{itemize}
+            \item   parameterization
+            $$
+            \boxed{\hat\bfy(s,\upsilon)= \frac{p}{2\pi}\int_0^s\bfb \times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma+\upsilon\bfb(s),
+            \qquad
+            (s,\upsilon)\in R}
+             $$
+          
+            where \(\bfb\) must satisfy
+            $$
+            \boxed{
+            |\bfb| = 1, \qquad \left|\pd{\bfb}{s}\right| = \frac{2\pi}{|p|}, \qquad \int_0^\ell\bfb \times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma = \bf0}
+             $$
+             and boundary conditions</span>
+             <br>
+             <br>
+                 <div class="equation">
+                  \(\boxed{
+                    \begin{array}{c}
+                    \displaystyle\phantom{\Big|^{|^2}}
+                    \bfb(0) = \pm\bfb(\ell), \qquad \pd{\bfb(0)}{s} = \pm\pd{\bfb(\ell) }{s}
+                    \end{array}}\)
+                </div>
+              \end{itemize} 
+          
+          </div>
+
+        </div>
+       <!-- Right column with figure -->
+       <div style="width: 40%; display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+        <div class='fill' style="height: 400px;">
+          <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+            <img src="images/n3_nobg.png" style="width: 85%; max-height: 100%;">
+          </figure>
+        </div>
+      </div>
+
+      </div>
+    
+    </div>
+
+
+     <!-- slide 9 -->
+     <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <p class='title'> Determining shapes of the bands</p>
+
+      <!-- Use the columns class to start a column environment. -->
+        <!-- Use the columns class to start a column environment. -->
+  <!-- Use a single columns class with flexbox -->
+  <div class='columns' style="display: flex; width: 100%;">
+
+  
+        <!-- First column with specified width. -->
+        <div style="width: 60%; font-size: 0.8em; padding-right: 10px;">
+          <ul>
+            <li> homogeneous, isotropic, elastic material
+            </li>
+          </ul>
+          <ul>
+            <li>energy stored in the band</li>
+            <br>
+            <div class="equation">
+              \(\boxed{E=2\mu\int_{\cB}H^2\da }\)
+            </div>
+          </ul>
+          <ul>
+            <li> scaled energy
+              <br>
+            <div class="equation">
+              \(\boxed{F=\frac{1}{2}\int_0^\ell \left|\frac{\partial^2\bfb}{\partial s^2}\right|^2\ds }\)
+            </div></li>
+          </ul>
+     
+        </div>
+                <!-- Right column with figure -->
+    <div style="width: 40%; display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+      <div class='fill' style="height: 400px;">
+        <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+          <img src="images/n3_nobg.png" style="width: 85%; max-height: 100%;">
+        </figure>
+      </div>
+    </div>
+
+      </div>
+    </div>
+
+    <!-- slide 10 -->
+    <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <p class='title'> Determining shapes of the bands</p>
+
+      <!-- Use the columns class to start a column environment. -->
+      <div class='columns' style="display: flex; width: 100%;">
+      <!-- First column with specified width. -->
+        <div style="width: 60%; font-size: 0.8em; padding-right: 10px;">
+          <ul>
+            <li> homogeneous, isotropic, elastic material
+            </li>
+          </ul>
+          <ul>
+            <li>energy stored in the band</li>
+            <br>
+            <div class="equation">
+              \(\boxed{E=2\mu\int_{\cB}H^2\da }\)
+            </div>
+          </ul>
+          <ul>
+            <li> scaled energy
+            <div class="equation">
+              \(\boxed{F=\frac{1}{2}\int_0^\ell \left|\frac{\partial^2\bfb}{\partial s^2}\right|^2\ds }\)
+            </div></li>
+          </ul>
+          <ul><li>
+            minimize \(F\) subjected to constraints</li></ul>
+            <div class="equation">
+              \(\boxed{
+                |\bfb| = 1, \qquad \left|\pd{\bfb}{s}\right| = \frac{2\pi}{|p|}, \qquad  \int_0^\ell\bfb(\varsigma)\times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma = \bf0}\)
+            </div>
+            <br>
+            <span>\(\phantom{and}\)and boundary conditions</span>
+         <br>
+             <div class="equation">
+              \(\boxed{
+                \begin{array}{c}
+                \displaystyle\phantom{\Big|^{|^2}}
+                \bfb(0) = \pm\bfb(\ell), \qquad \pd{\bfb(0)}{s} = \pm\pd{\bfb(\ell) }{s}
+                \end{array}}\)
+            </div>
+          
+
+
+        </div>
+             <!-- Right column with figure -->
+    <div style="width: 40%; display: flex; align-items: center; justify-content: center; padding-left: 10px;">
+      <div class='fill' style="height: 400px;">
+        <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+          <img src="images/n3_nobg.png" style="width: 85%; max-height: 100%;">
+        </figure>
+      </div>
+    </div>
+
+      </div>
+    </div>
+
+<!-- slide 11 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Stable solution 
+  </p>
+  
+  <div class='fill' style='left: 25%; position: absolute; top:10%;width: 80%; background: transparent;border: none'>
+  <figure style='margin: 0; background: transparent;border: none;'>
+    <img src='images/nu_vs_F.png'
+      style='width: 60%; background: transparent; border: none;'>
+   
+   
+  </figure>
+  </div>
+  </div>
+
+<!-- slide 11 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+<p class='title'> M&ouml;bius bands
+</p>
+
+<div class='fill' style='left: 20px; position: absolute; top:15%;width: 95%; background: transparent;border: none'>
+<figure style='margin: 0; background: transparent;border: none;'>
+  <img src='images/optimal_bands.png'
+    style='width: 100%; background: transparent; border: none;'>
+ 
+ 
+</figure>
+</div>
+</div>
+ 
+
+ 
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Interactive visualization </p>
+ 
+
+  <div class='fill'>
+    <iframe src='stable_solution.html' style='width:100%;height:18.5em;margin-top:1em'
+      frameBorder='0'></iframe>
+  </div>
+
+
+</div>
+
+    
+
+        <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+          <p class='title'> Motivation
+          </p>
+        
+          <div class='fill' style='left: 18%; position: absolute; top:15%;width: 95%; background: transparent;border: none'>
+            <figure style='margin: 0; background: transparent;border: none;'>
+              <img src='images/tennis_ball_band0.png'
+                style='width: 60%; background: transparent; border: none;'>
+             <figcaption>  </figcaption>
+             
+            </figure>
+          </div>
+          <div style='color:yellow; position: absolute; top: 25%; left: 16%; font-size:  2vw; background: transparent;'>  half-tennis ball</div>
+          
+         </div>
+
+        <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+          <p class='title'> Motivation
+          </p>
+        
+          <div class='fill' style='left: 18%; position: absolute; top:15%;width: 95%; background: transparent;border: none'>
+            <figure style='margin: 0; background: transparent;border: none;'>
+              <img src='images/tennis_ball_band1.png'
+                style='width: 60%; background: transparent; border: none;'>
+             <figcaption> </figcaption>
+             
+            </figure>
+          </div>
+          <div style='color:yellow; position: absolute; top: 25%; left: 16%; font-size:  2vw; background: transparent;'>  half-tennis ball</div>
+          <div style='color:yellow; position: absolute; top: 44%; left: 16%; font-size:  2vw; background: transparent;'>  cyilndrical tube</div>
+         </div>
+
+        <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+          <p class='title'> Motivation
+          </p>
+        
+          <div class='fill' style='left: 18%; position: absolute; top:15%;width: 95%; background: transparent;border: none'>
+            <figure style='margin: 0; background: transparent;border: none;color:yellow'>
+              <img src='images/tennis_ball_band3.png'
+                style='width: 60%; background: transparent; border: none;'>
+               </figure>
+          </div>
+          <div style='color:yellow; position: absolute; top: 25%; left: 16%; font-size:  2vw; background: transparent;'>  half-tennis ball</div>
+          <div style='color:yellow; position: absolute; top: 44%; left: 16%; font-size:  2vw; background: transparent;'>  cyilndrical tube</div>
+          <div style='color:yellow; position: absolute; top: 70%; left: 16%; font-size:  2vw; background: transparent;'>   M&ouml;bius band</div>
+        
+         </div>
+
+
+     
+ 
+          <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+            <p class='title'> Kaleidocycle
+            </p>
+  
+            <div class='fill' style='position: absolute; top:8%;width: 95%; left: 3%; background: transparent;border: none'>
+            
+                <figure style='width:70%'>
+                  <!-- The video below uses the autoPlay class and starts playing after the first key event
+            (standard 'autoplay' doesn't work anymore in some browsers) -->
+                  <video class='autoPlay' loop='true'>
+                    <source src='video/tetrahedron_eversion.mp4' type='video/mp4'>
+                  </video>
+                  <figcaption>
+                    3D-printed seven-hinged Möbius Kaleidocycle.
+                  </figcaption>
+                </figure>
+                <div style='color:yellow;position: absolute; top: 102%; left: 30%; font-size:  2vw; background: transparent;'>  credit: Sch&ouml;nke and Fried (2019)</div>
+            </div>
+            </div>
+        
+
+ <div class="slide">
+  <p class='title'> Time-dependent Parameterization of bands
+  </p>
+     <!-- Use the columns class to start a column environment. -->
+     <div class='columns' style="display: flex; width: 100%;">
+      <!-- First column with specified width. -->
+        <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item replace \(\bfb(s)\) with \(\bfb(s,t)\)
+    \item replace Parameterization
+    $$
+    \boxed{\hat\bfy(s,\upsilon)= \frac{1}{\tau}\int_0^s\bfb(\varsigma)\times\mskip-1mu \pd{\bfb(\varsigma)}{\varsigma}\dvsigma+\upsilon\bfb(s)
+    }
+    $$
+    of the band with 
+    $$
+    \boxed{\hat\bfy(s,\upsilon,t)= \frac{1}{\tau}\int_0^s\bfb(\varsigma,t)\times\mskip-1mu\pd{\bfb(\varsigma,t)}{\varsigma}\dvsigma+\upsilon\bfb(s,t)
+    }
+    $$
+     \end{itemize}
+    </div>
+ </div>
+ </div>
+ </div>
+
+
+ <div class="slide">
+  <p class='title'> Evolution equation 
+  </p>
+     <!-- Use the columns class to start a column environment. -->
+     <div class='columns' style="display: flex; width: 100%;">
+      <!-- First column with specified width. -->
+        <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item differentiate \(|\bfb| =1\) with \(s\) gives
+    $$
+    \bfb\cdot\pd{\bfb}{s} = 0   \implies  \bfb,\, \pd{\bfb}{s}, \, \text{and} \, \bfb\times\pd{\bfb}{s} \, \text{ form an orthogonal basis.}
+    $$ 
+     \end{itemize}
+    </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="slide">
+  <p class='title'> Evolution equation 
+  </p>
+  <!-- Use the columns class to start a column environment. -->
+  <div class='columns' style="display: flex; width: 100%;">
+    <!-- First column with specified width. -->
+      <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item differentiate \(|\bfb| =1\) with \(s\) gives
+    $$
+    \bfb\cdot\pd{\bfb}{s} = 0   \implies  \bfb,\, \pd{\bfb}{s}, \, \text{and} \, \bfb\times\pd{\bfb}{s} \, \text{ form an orthonormal basis.}
+    $$ 
+    \item differentiate \(|\bfb| =1\) with \(t\) gives
+    $$
+    \bfb\cdot\pd{\bfb}{t} = 0  
+    $$
+     \end{itemize}
+    </div>
+ </div>
+ </div>
+ </div>
+
+
+ <div class="slide">
+  <p class='title'> Evolution equation 
+  </p>
+  <!-- Use the columns class to start a column environment. -->
+  <div class='columns' style="display: flex; width: 100%;">
+    <!-- First column with specified width. -->
+      <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item differentiate \(|\bfb| =1\) with \(s\) gives
+    $$
+    \bfb\cdot\pd{\bfb}{s} = 0   \implies  \bfb,\, \pd{\bfb}{s}, \, \text{and} \, \bfb\times\pd{\bfb}{s} \, \text{ form an orthonormal basis.}
+    $$ 
+    \item differentiate \(|\bfb| =1\) with \(t\) gives
+    $$
+    \bfb\cdot\pd{\bfb}{t} = 0  
+    $$
+    \item  
+    $$\implies \pd{\bfb}{t} = \phi(s,t) \pd{\bfb}{s} + \theta(s,t) \bfb\times\pd{\bfb}{s} $$
+     \end{itemize}
+    </div>
+ </div>
+ </div>
+ </div>
+
+
+ <div class="slide">
+  <p class='title'> Evolution equation 
+  </p>
+  <!-- Use the columns class to start a column environment. -->
+  <div class='columns' style="display: flex; width: 100%;">
+    <!-- First column with specified width. -->
+      <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item differentiate \(|\bfb| =1\) with \(t\) gives
+    $$
+    \bfb\cdot\pd{\bfb}{t} = 0  
+    $$
+    \item \(\bfb, \pd{\bfb}{s}, \bfb\times\pd{\bfb}{s}\) form an orthonormal basis 
+    $$\implies \pd{\bfb}{t} = \phi(s,t) \pd{\bfb}{s} + \theta(s,t) \bfb\times\pd{\bfb}{s} $$
+    \item special case  \(\phi = -c, \theta = 0\)
+    $$
+    \pd{\bfb}{t} =-c\pd{\bfb}{s}
+    $$
+     \end{itemize}
+    </div>
+ </div>
+ </div>
+ </div>
+
+
+ <div class="slide">
+  <p class='title'> Initial value problem
+  </p>
+  <!-- Use the columns class to start a column environment. -->
+  <div class='columns' style="display: flex; width: 100%;">
+    <!-- First column with specified width. -->
+      <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item  solve 
+    $$
+    \boxed{
+    \pd{\bfb(s,t)}{t} =-c\pd{\bfb(s,t)}{s}}, \qquad    \boxed{
+      \bfb(s,0) = \bfb_0(s)}
+    $$
+    subjected to constraints 
+    <br>
+    <div class="equation">
+      \(\boxed{
+        |\bfb| = 1, \qquad \left|\pd{\bfb}{s}\right| = |\tau|, \qquad  \int_0^\ell\bfb(\varsigma,t)\times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma = \bf0}\)
+    </div>
+    <br>
+    and boundary conditions
+ <br>
+    <div class="equation">
+      \(\boxed{
+        \begin{array}{c}
+        \displaystyle\phantom{\Big|^{|^2}}
+        \bfb(0,t) = -\bfb(\ell,t), \qquad \pd{\bfb(0,t)}{s} = -\pd{\bfb(\ell,t) }{s}
+        \end{array}}\)
+    </div>
+     \end{itemize}
+    </div>
+ </div>
+ </div>
+ </div>
+
+
+
+
+
+ <div class="slide">
+  <p class='title'> Analytical solution 
+  </p>
+  <!-- Use the columns class to start a column environment. -->
+     <div class='columns' style="display: flex; width: 100%;">
+      <!-- First column with specified width. -->
+  <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item   $$ \boxed{
+    \bfb(s,t)=\bfb^a_0(s-ct)} 
+    $$
+    where \(\bfb^a_0\), the \(\ell\)-antiperiodic extension of \(\bfb_0\) to \((-\infty,\infty)\), defined by 
+    $$
+    \left.
+    \begin{gathered}
+    \bfb^a_0(s) = \bfb_0(s),
+    \qquad \qquad \qquad
+    0 \le s \le \ell,
+    \\ 
+    \bfb_0^a(s + m\ell) = (-1)^m\bfb^a_0(s),
+    \qquad
+    -\infty < s < \infty,
+    \end{gathered}
+    \mskip10mu\right\}
+    $$
+    where \(m\) is an integer.
+     
+      \end{itemize}
+    </div>
+
+ 
+
+
+ </div>
+ </div>
+ </div>
+ 
+
+
+
+ <div class="slide">
+  <p class='title'> Analytical solution 
+  </p>
+  <!-- Use the columns class to start a column environment. -->
+     <div class='columns' style="display: flex; width: 100%;">
+      <!-- First column with specified width. -->
+  <div style="width: 100%; font-size: 0.8em; padding-right: 10px;">
+  <div class="latex-content">
+    \begin{itemize}
+    \item   $$ \boxed{
+    \bfb(s,t)=\bfb^a_0(s-ct)} 
+    $$
+    where \(\bfb^a_0\), the \(\ell\)-antiperiodic extension of \(\bfb_0\) to \((-\infty,\infty)\), defined by 
+    $$
+    \left.
+    \begin{gathered}
+    \bfb^a_0(s) = \bfb_0(s),
+    \qquad \qquad \qquad
+    0 \le s \le \ell,
+    \\ 
+    \bfb_0^a(s + m\ell) = (-1)^m\bfb^a_0(s),
+    \qquad
+    -\infty < s < \infty,
+    \end{gathered}
+    \mskip10mu\right\}
+    $$
+    where \(m\) is an integer.
+     
+      \end{itemize}
+    </div>
+
+    <!-- Right column with figure -->
+<div style="width: 50%; display: flex; justify-content: center; padding-left: 100px;">
+  <div class='fill' style="height: 400px; transform: translateX( 30%);">
+    <figure style="width: 100%; transform: rotate(0deg); transform-origin: center;">
+      <img src="images/antiperiodic.gif" style="width: 100%; max-height: 100%;">
+    </figure>
+  </div>
+</div>
+
+
+ </div>
+ </div>
+ </div>
+ 
+
+
+ 
+ <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Interactive visualization </p>
+ 
+
+  <div class='fill'>
+    <iframe src='mobius.html' style='width:100%;height:18.5em;margin-top:1em'
+      frameBorder='0'></iframe>
+  </div>
+
+
+</div>
+
+
+
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Discrete linkages </p>
+  <div class="latex-content">
+    \begin{itemize}
+    \item   evolution equation solved numerically
+
+    \end{itemize}
+  </div>
+
+
+</div>
+
+
+
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Interactive visualization </p>
+ 
+
+  <div class='fill'>
+    <iframe src='linkage.html' style='width:98%;height:18.5em;margin-top:1em'
+      frameBorder='0'></iframe>
+  </div>
+
+
+</div>
+
+
+
+<div class="slide">
+  <p class='title'> Research work at IIT Jodhpur
+  </p>
+  <div class="latex-content">
+    \begin{itemize}
+    \item  Mechanics and Computer vision based research in Biomechanics 
+    \item  Energy efficient soft robotics 
+    \item  Mechanics-consistent machine learning for solid mechanics 
+    \end{itemize}
+    </div>
+ </div>
+ 
+
+<!-- slide 11 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Mechanics and Computer vision based research in Biomechanics 
+  </p>
+  
+  <div class='fill' style='left: 10%; position: absolute; top:18%;width: 80%; background: transparent;border: none'>
+  <figure style='margin: 0; background: transparent;border: none;'>
+    <img src='images/mesh_registration.png'
+      style='width: 100%; background: transparent; border: none;'>
+   
+   
+  </figure>
+  <div style='color:rgb(255, 255, 255); position: absolute; top: -10%; left: 6%; font-size:  2vw; background: transparent;'>  personalized musculoskeletal model </div>
+  <div style='color:rgb(255, 255, 255); position: absolute; top: -10%; left: 71%; font-size:  2vw; background: transparent;'>  template</div>
+  <div style='color:rgb(252, 252, 252); position: absolute; top: -10%; left: 89%; font-size:  2vw; background: transparent;'>   target</div>
+
+  </div>
+  </div>
+<!-- slide 11 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Mechanics and Computer vision based research in Biomechanics 
+  </p>
+
+  <div class='fill' style='left: 19%; position: absolute; top:18%;width: 80%; background: transparent;border: none'>
+  <figure style='margin: 0; background: transparent;border: none;'>
+    <img src='images/muscle_activation.png'
+      style='width: 70%; background: transparent; border: none;'>
+   
+   
+  </figure>
+  <div style='color:rgb(255, 255, 255); position: absolute; top: -10%; left:16%; font-size:  2vw; background: transparent;'>  vision based muscle activation prediction </div>
+  </div>
+  </div>
+
+
+
+
+
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Soft robotics  </p>
+  
+  
+
+  <div class="columns">
+    <div class="column">
+      <figure style="width: 90%;">
+        <iframe width="420" height="315" src='video/c_ray.mp4' frameborder="0"></iframe>
+        <figcaption>
+          amphibious robots
+        </figcaption>
+      </figure>
+    </div>
+    <div class="column">
+      <figure style="width: 90%;">
+        <iframe width="420" height="315" src='video/twh.mp4' frameborder="0"></iframe>
+        <figcaption>
+          traveling wave hydrokinetic generator
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <figure style="width: 90%;">
+    <iframe width="450" height="320" src='video/squid.mp4' frameborder="0"></iframe>
+    <figcaption>
+     bigfin reef squid
+    </figcaption>
+  </figure>
+
+</div>
+
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Soft robotics </p>
+  
+  <p style="font-size: 1.5vw;">M&ouml;bius band-fluid interaction </p>
+
+  <div class="columns">
+    <div class="column">
+      <figure style="width: 100%;">
+        <iframe width="600" height="375" src='video/toroidal_propeller.mp4' frameborder="0"></iframe>
+      </figure>
+      <div class='fill'>
+        <figure style='width:80%;color:yellow;'>
+          <img src='images/toroidal_propeller.png'>
+          <figcaption>
+            credit: Lincon laboratory, MIT
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="column">
+    
+      <figure style='width:80%; color:yellow;top:100%;'>
+        <!-- The video below uses the autoPlay class and starts playing after the first key event
+  (standard 'autoplay' doesn't work anymore in some browsers) -->
+   
+        <video  loop='true' controls>
+          <source src='video/mobius_sedimentation3.mp4' type='video/mp4'>
+        </video>
+        <figcaption>
+          credit: Moreno et al. (2024)
+        </figcaption>
+      </figure>
+    </div>
+   </div>
+
+
+</div>
+
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+  <p class='title'> Soft robotics
+  </p>
+
+  <div class='fill' style='left: 10%; position: absolute; top:25%;width: 95%; background: transparent;border: none'>
+    <figure style='margin: 0; background: transparent;border: none;'>
+      <img src='images/mobius_float.png'
+        style='width: 90%; background: transparent; border: none;'>
+ 
+    </figure>
+  </div>
+  <div style='position: absolute; top: 15%; left: 35%; font-size:  2.2vw; background: transparent;color:yellow;'> credit: Zou et al. (2023)</div>
+              
+  <div style='position: absolute; top: 47%; left: 35%; font-size:  2.2vw; background: transparent;color:yellow;'>our work</div>
+ </div>
+  
+ <div class="slide">
+  <p class="title">Courses I Can Teach</p>
+  <div class="latex-content">
+    <ul style="list-style-type: disc; padding-left: 20px;">
+      <li style="margin-bottom: 15px;">Undergraduate Courses
+        <div style="display: flex; justify-content: space-between; width: 100%;">
+          <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px; width: 52%;">
+            <li>ME3040: Mathematical Elements for Geometrical Modeling</li>
+            <li>ME3030: Modeling and Simulation</li>
+            <li>ME2220: Kinematics and Dynamics of Mechanisms</li>
+            <li>MA2130: Complex Variables</li>
+          </ul>
+          <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px; width: 48%;">
+            <li>ME2110: Solid Mechanics</li>
+            <li>AIXXXX: Introduction to AI</li>
+            <li>ME1020: Engineering Mechanics</li>
+            <li>MA1150: Differential Equations</li>
+          </ul>
+        </div>
+      </li>
+      <li>Postgraduate Courses
+        <div style="display: flex; justify-content: space-between; width: 100%;">
+          <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px; width: 55%;">
+            <li>ME5010: Mathematical Methods for Engineers</li>
+            <li>ME5110: Advanced Mechanics of Solids</li>
+            <li>ME5090: Mathematical Elements for Geometrical Modeling</li>
+            
+          </ul>
+          <ul style="font-size: 0.9em; margin-top: 5px; list-style-type: circle; padding-left: 20px; width: 48%;">
+            <li>ME5130: Finite Element Method</li>
+            <li>ME5260: Continuum Mechanics</li>
+            <li>ME7100: 	Advanced Topics in Mathematical Tools
+            </li>
+      
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+
+ <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+           
+
+  <div class='fill' style='height:20em'>
+    <p style='font-size:2.8em'> Thank you very much!</p>
+    <div  style='position: absolute; top:55%;width: 35%; left: 30%; background: transparent;border: none'>
+            
+      <figure style='width:70%'>
+        <!-- The video below uses the autoPlay class and starts playing after the first key event
+  (standard 'autoplay' doesn't work anymore in some browsers) -->
+        <video class='autoPlay' loop='true'>
+          <source src='video/5_2_knot.mp4' type='video/mp4'>
+        </video>
+         
+      </figure>
+      
+  </div>
+
+ 
+
+  <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+    <p class='title'> Kaleidocycle
+    </p>
+
+    <div class='fill' style='position: absolute; top:8%;width: 95%; left: 10%; background: transparent;border: none'>
+      <figure style='margin: 0; background: transparent;border: none;'>
+        <img src='images/tetrahedron_final.png'
+          style='width: 80%;   background: transparent; border: none;'>
+          <div style='position: absolute; top: 100%; left: 7%; font-size:  2.2vw; background: transparent;'>  tetrahedron</div>
+        
+          <div style='position: absolute; top: 100%; left: 53%; font-size:  2.2vw; background: transparent;'>3D print</div>
+          
+      </figure>
+    </div>
+    </div>
+    
+
+  <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+    <p class='title'> Kaleidocycle to smooth bands
+    </p>
+
+    <div class='fill' style='position: absolute; top:8%;width: 95%; left: 25%; background: transparent;border: none'>
+      <figure style='margin: 0; background: transparent;border: none;'>
+        <img src='images/tetrahedron_limit_0.png'
+          style='width: 50%;   background: transparent; border: none;'>
+          <div style='position: absolute; top: 14%; left: 19%; font-size:  2vw; background: transparent;'>  closure</div>
+        
+         
+          
+      </figure>
+    </div>
+    </div>
+
+  <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+    <p class='title'> Kaleidocycle to smooth bands
+    </p>
+
+    <div class='fill' style='position: absolute; top:8%;width: 95%; left: 25%; background: transparent;border: none'>
+      <figure style='margin: 0; background: transparent;border: none;'>
+        <img src='images/tetrahedron_limit_1.png'
+          style='width: 50%;   background: transparent; border: none;'>
+          <div style='position: absolute; top: 14%; left: 19%; font-size:  2vw; background: transparent;'>  closure</div>
+         
+        
+         
+          
+      </figure>
+    </div>
+    </div>
+
+  <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+    <p class='title'> Kaleidocycle to smooth bands
+    </p>
+
+    <div class='fill' style='position: absolute; top:8%;width: 95%; left: 25%; background: transparent;border: none'>
+      <figure style='margin: 0; background: transparent;border: none;'>
+        <img src='images/tetrahedron_limit.png'
+          style='width: 50%;   background: transparent; border: none;'>
+          <div style='position: absolute; top: 14%; left: 19%; font-size:  2vw; background: transparent;'>  closure</div>
+          <div style='position: absolute; top: 64%; left: 19%; font-size:  2vw; background: transparent;'>  closure</div>
+        
+        
+         
+          
+      </figure>
+    </div>
+    </div>
+
+
+
+<!-- slide 4 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+<p class='title'> Parameterization</p>
+
+<!-- Use the columns class to start a column environment. -->
+<div class='columns'>
+
+  <!-- First column with specified width. -->
+  <div style='width:60%; font-size:0.8em'>
+   
+    <ul>
+      <li>ruled surface
+      </li>
+    </ul>
+    <div class="equation">
+      \(\bfd( {s}) + \upsilon\mskip 2mu\bfg(s )\)
+    </div>
+    <br>
+    <div class="equation">
+      <span>\( 0\le s \le \ell\),</span> <span>\(-w/2 \le \upsilon \le w/2\)</span>
+    </div>
+
+  </div>
+  <div class='fill'>
+    <figure style='width:100%'>
+      <img src='images/n3_nobg.png'>
+      <figcaption>
+       ruled m&ouml;bius band
+      </figcaption>
+    </figure>
+  </div>
+</div>
+</div>
+
+
+
+<!-- slide 7 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+<p class='title'> Parameterization</p>
+
+<!-- Use the columns class to start a column environment. -->
+<div class='columns'>
+
+  <!-- First column with specified width. -->
+  <div style='width:60%; font-size:0.8em'>
+    <ul>
+      <li> parameterization: \(\hat\bfy(s,\upsilon) = \bfd(s) + \upsilon\bfg(s)\)
+      </li>
+    </ul>
+    <ul>
+      <li>frenet frame vectors \(\{\bft,\bfn,\bfb\}\)
+      </li>
+
+    </ul>
+     
+     
+  </ul>
+
+  </div>
+  <div class='fill'>
+    <figure style='width:100%'>
+      <img src='images/n3_nobg.png'>
+      <figcaption>
+        deformed band
+      </figcaption>
+    </figure>
+  </div>
+
+</div>
+</div>
+
+
+<!-- slide 7 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+<p class='title'> Parameterization</p>
+
+<!-- Use the columns class to start a column environment. -->
+<div class='columns'>
+
+  <!-- First column with specified width. -->
+  <div style='width:60%; font-size:0.8em'>
+    <ul>
+      <li> parameterization: \(\hat\bfy(s,\upsilon) = \bfd(s) + \upsilon\bfg(s)\)
+      </li>
+    </ul>
+    <ul>
+      <li>frenet frame vectors \(\{\bft,\bfn,\bfb\}\)
+      </li>
+
+    </ul>
+    <ul>
+      <li>
+        rulings \(\bfg\) align with \(\bfb\):
+      </li>
+    </ul>
+    <div class="equation">
+        \(\boxed{ \bfg = \bfb}\) 
+       </div>
+    <ul>
+   
+      <li>midline \(\cC\) has uniform torsion
+      </li>
+    </ul>
+    <div class="equation">
+ \(\boxed{\tau = \frac{2\pi}{p}}\)  
+    </div>
+        
+  </ul>
+     
+  </ul>
+
+  </div>
+  <div class='fill'>
+    <figure style='width:100%'>
+      <img src='images/n3_nobg.png'>
+      <figcaption>
+        deformed band
+      </figcaption>
+    </figure>
+  </div>
+
+</div>
+</div>
+
+
+
+<!-- slide 6 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+<p class='title'> Parameterization</p>
+
+<!-- Use the columns class to start a column environment. -->
+<div class='columns'>
+
+  <!-- First column with specified width. -->
+  <div style='width:60%; font-size:0.8em'>
+    <ul>
+      <li> parameterization: \(\hat\bfy(s,\upsilon) = \bfd(s) + \upsilon\bfg(s)\)
+      </li>
+    </ul>
+    <ul>
+      <li>frenet frame vectors \(\{\bft,\bfn,\bfb\}\)
+      </li>
+    </ul>
+    <ul>
+      <li>
+        rulings \(\bfg\) align with \(\bfb\):
+      </li>
+    </ul>
+    <div class="equation">
+        \(\boxed{ \bfg = \bfb}\) 
+       </div>
+      <ul>
+      <li>midline \(\cC\) has uniform torsion
+      </li>
+    </ul>
+    <div class="equation">
+   \(\boxed{\tau = \frac{2\pi}{p}}\)   
+    </div>
+    <ul><li> frenet-serret relation</li></ul>
+    <div class="equation">
+     $$\begin{aligned} 
+      \pd{\bft}{s} &= \kappa \bfn\\
+      \pd{\bfn}{s} &= -\kappa\bft + \tau\bfb \\
+       \pd{\bfb}{s} &= -\tau\bfn 
+      \end{aligned}
+      $$ 
+       </div>
+     
+     
+
+  </div>
+  <div class='fill'>
+    <figure style='width:100%'>
+      <img src='images/n3_nobg.png'>
+      <figcaption>
+        deformed band
+      </figcaption>
+    </figure>
+  </div>
+
+</div>
+</div>
+
+
+<!-- slide 6 -->
+<div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+<p class='title'> Parameterization</p>
+
+<!-- Use the columns class to start a column environment. -->
+<div class='columns'>
+
+  <!-- First column with specified width. -->
+  <div style='width:60%; font-size:0.8em'>
+    <ul>
+      <li> parameterization: \(\hat\bfy(s,\upsilon) = \bfd(s) + \upsilon\bfg(s)\)
+      </li>
+    </ul>
+  
+    <div class="equation">
+      \(  \bfn = -\displaystyle\frac{1}{\tau}\pd{\bfb}{s}\)
+    </div>
+    <br>
+    <div class="equation">
+      \( \bft = \bfn\times\bfb = \displaystyle\frac{1}{\tau} \bfb\times\pd{\bfb}{s} \) 
+    </div>
+    <br>
+    <div class="equation">
+     <span> \(\boxed{  \bfd =\displaystyle\frac{1}{\tau}\int_0^s\bfb(\varsigma)\times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma }\), </span>  <span>\(\boxed{\bfg = \bfb}\)</span>
+    </div>
+  </ul>
+    <ul> <li>
+    <div class="equation">
+      \(\boxed{\hat\bfy(s,\upsilon)
+        =\frac{1}{\tau}\int_0^s\bfb(\varsigma)\times\mskip-1mu\pd{\bfb}{\varsigma}\dvsigma  + \upsilon \bfb
+      }\)
+    </div>
+  </li>
+  </ul>
+
+  </div>
+  <div class='fill'>
+    <figure style='width:100%'>
+      <img src='images/n3_nobg.png'>
+      <figcaption>
+        deformed band
+      </figcaption>
+    </figure>
+  </div>
+
+</div>
+</div>
+
+
+
+
+
+        <!-- scripts @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+
+        <!-- the java script file provides navigation and other functionality -->
+        <script src='template.js'></script>
+
+      </div> <!-- closing id='frame' -->
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,464 @@
+<!--
+Happyou -- a template for presentations based on HTML5, CSS, and JavaScript
+Copyright (C) 2019 Johannes Schönke
+https://github.com/h-a-n-n-e-s
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+For further details, see http://www.gnu.org/licenses/
+-->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <!-- Please use UTF-8 encoding in your editor. -->
+  <meta charset='UTF-8'>
+
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <!-- MathJax related stuff, if you do not need it, comment out the lines below.
+MathJax is currently included from an online server.
+If you prefer a local copy, please download https://github.com/mathjax/MathJax/archive/master.zip -->
+  <script type='text/javascript' 
+    src='mathjax.js'>
+    </script>
+
+  <!-- All styles are controlled from template.css, see there for more information. -->
+  <link rel='stylesheet' href='template.css'>
+
+  <!-- Icon and text for the browser tab. -->
+  <link href='logos/Happyou.png' rel='icon'>
+  <title> Eversion </title>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        packages: { '[+]': ['color'] },
+        packages: {'[+]': ['ams']},
+        macros: {
+          clr: ["{\\color{red}#1}", 1]
+        }
+      },
+      loader: {
+        load: ['[tex]/color'],
+        load: ['[tex]/ams']
+
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const latexContents = document.querySelectorAll('.latex-content');
+  
+      latexContents.forEach(function(contentElement) {
+        let content = contentElement.innerHTML;
+  
+        // Replacements for LaTeX-like commands
+        const replacedContent = content
+          .replace(/\\begin\{itemize\}/g, '<ul>')
+          .replace(/\\end\{itemize\}/g, '</ul>')
+          .replace(/\\item/g, '<li>')
+          .replace(/\\end{itemize}>/g, '</ul>');
+  
+        // Set the replaced content back into the element
+        contentElement.innerHTML = replacedContent;
+      });
+  
+      // Re-render MathJax
+      MathJax.typeset();
+    });
+  </script>
+  
+  </script>
+</head>
+
+<body>
+
+  <!-- latex preamble for shortcuts -->
+
+  <div style="display:none">
+    $$
+    %\let\olditem\item
+    %\renewcommand\item{\olditem\justifying}
+
+    \newcommand{\po}{\textsl{p}}
+    \newcommand{\bl}{\textsl{r}}
+
+    \newcommand{\ith}[1]{{#1}^{\scriptscriptstyle\text{th}\mskip-3.75mu}}
+
+    %command definitions
+    \newcommand{\de}{\partial}
+    \newcommand{\R}{\mathbb R}
+    \newcommand{\N}{\mathbb N}
+    \newcommand{\surf}{\mathcal{S}}
+    \newcommand{\fil}{\mathcal{C}}
+    \newcommand{\vc}[1]{\boldsymbol{#1}}
+    \newcommand{\vt}[1]{\mathsf{#1}}
+    \newcommand{\tsp}{\mathsf{T}}
+    \newcommand{\rop}{{\mathsf{L}}}
+    \newcommand{\uop}{{\mathsf{U}}}
+    \newcommand{\rod}{{\mathcal{R}}}
+    \newcommand{\rg}{{\mathsf{SE}(3)}}
+    \newcommand{\ral}{{\mathfrak{se}(3)}}
+    \newcommand{\bch}{{\mathrm{BCH}}}
+
+    \newcommand{\bfa}{\boldsymbol{a}} % bold face letters
+    \newcommand{\bfb}{\boldsymbol{b}}
+    \newcommand{\bfc}{\boldsymbol{c}}
+    \newcommand{\bfd}{\boldsymbol{d}}
+    \newcommand{\bfe}{\boldsymbol{e}}
+    \newcommand{\bff}{\boldsymbol{f}}
+    \newcommand{\bfg}{\boldsymbol{g}}
+    \newcommand{\bfh}{\boldsymbol{h}}
+    \newcommand{\bfi}{\boldsymbol{\imath}}
+    \newcommand{\bfj}{\boldsymbol{\jmath}}
+    \newcommand{\bfl}{\boldsymbol{l}}
+    \newcommand{\bfm}{\boldsymbol{m}}
+    \newcommand{\bfn}{\boldsymbol{n}}
+    \newcommand{\bfo}{\boldsymbol{o}}
+    \newcommand{\bfp}{\boldsymbol{p}}
+    \newcommand{\bfq}{\boldsymbol{q}}
+    \newcommand{\bfr}{\boldsymbol{r}}
+    \newcommand{\bfs}{\boldsymbol{s}}
+    \newcommand{\bft}{\boldsymbol{t}}
+    \newcommand{\bfu}{\boldsymbol{u}}
+    \newcommand{\bfv}{\boldsymbol{v}}
+    \newcommand{\bfw}{\boldsymbol{w}}
+    \newcommand{\bfx}{\boldsymbol{x}}
+    \newcommand{\bfy}{\boldsymbol{y}}
+    \newcommand{\bfk}{\boldsymbol{k}}
+    \newcommand{\bfz}{\boldsymbol{z}}
+
+    \newcommand{\bfA}{\boldsymbol{A}}
+    \newcommand{\bfB}{\boldsymbol{B}}
+    \newcommand{\bfC}{\boldsymbol{C}}
+    \newcommand{\bfD}{\boldsymbol{D}}
+    \newcommand{\bfE}{\boldsymbol{E}}
+    \newcommand{\bfF}{\boldsymbol{F}}
+    \newcommand{\bfG}{\boldsymbol{G}}
+    \newcommand{\bfJ}{\boldsymbol{J}}
+    \newcommand{\bfI}{\boldsymbol{I}}
+    \newcommand{\bfH}{\boldsymbol{H}}
+    \newcommand{\bfK}{\boldsymbol{K}}
+    \newcommand{\bfL}{\boldsymbol{L}}
+    \newcommand{\bfM}{\boldsymbol{M}}
+    \newcommand{\bfN}{\boldsymbol{N}}
+    \newcommand{\bfP}{\boldsymbol{P}}
+    \newcommand{\bfQ}{\boldsymbol{Q}}
+    \newcommand{\bfR}{\boldsymbol{R}}
+    \newcommand{\bfS}{\boldsymbol{S}}
+    \newcommand{\bfT}{\boldsymbol{T}}
+    \newcommand{\bfU}{\boldsymbol{U}}
+    \newcommand{\bfV}{\boldsymbol{V}}
+    \newcommand{\bfW}{\boldsymbol{W}}
+    \newcommand{\bfX}{\boldsymbol{X}}
+
+    \newcommand{\cA}{\mathcal{A}}
+    \newcommand{\cB}{\mathcal{B}}
+    \newcommand{\cC}{\mathcal{C}}
+    \newcommand{\cF}{\mathcal{Fofb}}
+    \newcommand{\cH}{\mathcal{H}}
+    \newcommand{\cM}{\mathcal{M}}
+    \newcommand{\cN}{N_{\scriptstyle{A}}}
+
+    \newcommand{\cO}{\scriptscriptstyle{O}}
+    \newcommand{\cP}{\mathcal{P}}
+    \newcommand{\cS}{\mathcal{S}}
+    \newcommand{\cR}{\mathbb{R}}
+    \newcommand{\cE}{\mathbb{E}}
+    \newcommand{\cV}{\mathbb{V}}
+    \newcommand{\f}{\mathfrak{Fofb}}
+
+
+
+    \newfont{\tenbfsl}{cmbxti9 scaled 1200}% <-- for idem tensor \newcommand{\id}{\mbox{\tenbfsl 1\/}}
+      \newcommand{\zed}{{\bf 0}} \newcommand{\IS}{\mbox{\tenbfsl 1}_{\scriptscriptstyle\calS}}
+      \newcommand{\ID}{\mbox{\tenbfsl 1}_{\scriptscriptstyle\calD}} \newcommand{\bfalpha}{\boldsymbol{\alpha}}
+      \newcommand{\bfbeta}{\boldsymbol{\beta}} \newcommand{\bfkappa}{\boldsymbol{\kappa}}
+      \newcommand{\bftheta}{\boldsymbol{\vartheta}} \newcommand{\bfrho}{\boldsymbol{\varrho}}
+      \newcommand{\bfvarpi}{\boldsymbol{\varpi}} \newcommand{\bfvarphi}{\boldsymbol{\varphi}}
+      \newcommand{\bfsigma}{\boldsymbol{\sigma}} \newcommand{\bfgamma}{\boldsymbol{\gamma}}
+      \newcommand{\bfvarsigma}{\boldsymbol{\varsigma}} \newcommand{\bfxi}{\boldsymbol{\xi}}
+      \newcommand{\bfzeta}{\boldsymbol{\zeta}} \newcommand{\bfeta}{\boldsymbol{\eta}}
+      \newcommand{\bfups}{\boldsymbol{\upsilon}} \newcommand{\bfchi}{\boldsymbol{\chi}}
+      \newcommand{\bfnu}{\boldsymbol{\nu}} \newcommand{\bfomega}{\boldsymbol{\omega}}
+      \newcommand{\bfphi}{\boldsymbol{\phi}}% \newcommand{\bfSigma}{\boldsymbol{\mathit{\Sigma}}}
+      \newcommand{\bfOmega}{\boldsymbol{\mathit{\Omega}}} \newcommand{\bfXi}{\boldsymbol{\mathit{\Xi}}}
+      \newcommand{\bfPi}{\boldsymbol{\mathit{\Pi}}}
+      %\DeclareMathAlphabet{\mathbfsf}{\encodingdefault}{\sfdefault}{bx}{sl} %\newcommand{\tens}[1]{\mathbfsf{#1}}
+      %\newcommand{\bsf}{\tens{f}} 
+      \newcommand{\bszed}{\tens{0}} \newcommand{\pd}[2]{\frac{\partial#1}{\partial#2}}
+      \newcommand{\ode}[2]{\frac{\text{d}#1}{\text{d}#2}} \newcommand{\dv}{\,\textrm{d}v}
+      \newcommand{\da}{\,\textrm{d}a} \newcommand{\ds}{\,\textrm{d}s} \newcommand{\dzeta}{\,\textrm{d}\zeta}
+      \newcommand{\be}{\begin{equation}} \newcommand{\ee}{\end{equation}} \newcommand{\calA}{\mathcal{A}}
+      \newcommand{\calB}{\mathcal{B}} \newcommand{\calC}{\mathcal{C}} \newcommand{\calD}{\mathcal{D}}
+      \newcommand{\calF}{\mathcal{F}} \newcommand{\calG}{\mathcal{G}} \newcommand{\calE}{\mathcal{E}}
+      \newcommand{\calH}{\mathcal{H}} \newcommand{\calI}{\mathcal{I}} \newcommand{\calJ}{\mathcal{J}}
+      \newcommand{\calK}{\mathcal{K}} \newcommand{\cL}{\mathcal{L}} \newcommand{\calL}{\mathcal{L}}
+      \newcommand{\calM}{\mathcal{M}} \newcommand{\calN}{\mathcal{N}} \newcommand{\calO}{\mathcal{O}}
+      \newcommand{\calP}{\mathcal{P}} \newcommand{\calQ}{\mathcal{Q}} \newcommand{\calR}{\mathcal{R}} % calligraphic
+      letters \newcommand{\calS}{\mathcal{S}} \newcommand{\calV}{\mathcal{V}} \newcommand{\calW}{\mathcal{W}}
+      \newcommand{\calX}{\mathcal{X}} \newcommand{\calT}{\mathcal{T}} \newcommand{\dtheta}{\,\text{d}\theta}
+      \newcommand{\dupsilon}{\,\text{d}\upsilon} \newcommand{\deta}{\,\text{d}\eta}
+      \newcommand{\dsigma}{\,\text{d}\sigma} \newcommand{\dvsigma}{\,\text{d}\varsigma} \newcommand{\dcP}{\partial\calP}
+      \newcommand{\bdy}{\calB} \newcommand{\dbdy}{\partial\calB} \newcommand{\gomega}{\Grad\bfomega}
+      \newcommand{\Def}{\vs\stackrel{\rm def}{=}\vs} \newcommand{\trans}{\scriptscriptstyle\mskip-1mu\top\mskip-2mu}
+      \def\cof{\scriptscriptstyle\textsf{C}} \newcommand{\sperp}{\scriptscriptstyle\mskip-2mu\perp\mskip-2mu}
+      \newcommand{\grad}{\hbox{\rm grad}} \newcommand{\xd}{\hbox{\rm div}\mskip2mu} \newcommand{\tr}{\hbox{\rm
+      tr}\mskip2mu} \newcommand{\sym}{\hbox{\rm sym}\mskip2mu} \newcommand{\skw}{\hbox{\rm skw}\mskip2mu}
+      \newcommand{\Grad}{\hbox{\rm grad}\mskip2mu} \newcommand{\Div}{\hbox{\rm div}\mskip2mu}
+      \newcommand{\Curl}{\hbox{\rm curl}\mskip2mu} \newcommand{\C}{\Curl}
+      \newcommand{\grads}{\grad_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\gradd}{\grad_{\scriptscriptstyle\calD}} \newcommand{\divs}{\Div_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\laps}{\triangle_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\DivdB}{\Div_{\mskip-2mu\scriptscriptstyle\partial\calB}}
+      \newcommand{\ddt}{\frac{\textrm{d}}{\textrm{d}t}} \newcommand{\dt}[1]{\frac{\textrm{d}#1}{\textrm{d}t}}
+      \newcommand{\intdP}{\int\limits_{\dcP}} \newcommand{\intP}{\int\limits_{\calP}} \newcommand{\prt}{\calP}
+      \newcommand{\dprt}{\partial\calP} \newcommand{\Tr}{\hbox{\rm tr}\mskip2mu}
+      \newcommand{\tendot}{\mskip1.75mu\raisebox{0.25ex}:\mskip2mu}
+      \newcommand{\threedot}{\mskip1mu\raisebox{0.1ex}.\mskip-5mu\raisebox{0.6ex}.\mskip-5mu\raisebox{1.1ex}.\mskip1mu}
+      \newcommand{\tdB}{\bft_{\scriptscriptstyle\partial\mskip-2mu\bdy}^{\mskip-2mu\text{env}}}
+      \newcommand{\mdB}{\bfm_{\scriptscriptstyle\partial\mskip-2mu\bdy} ^{\mskip-2mu\text{env}}}
+      \newcommand{\pards}[2]{\mbox { $\!\dfrac{ \partial #1 }{ \partial {#2 } }\!$ } }
+      \newcommand{\half}{\textstyle{\frac{1}{2}}} \newcommand{\third}{\textstyle{\frac{1}{3}}}
+      \newcommand{\ep}{\varepsilon} \newcommand{\xt}{(\bfx,t)} \newcommand{\ccdot}{\!\cdot\!}
+      \newcommand{\ctimes}{\!\times\!} \newcommand{\cotimes}{\!\otimes\!}
+      \newcommand{\ts}{\bft_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\ms}{\bfm_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\barts}{\bar{\bft}_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\barms}{\bar{\bfm}_{\mskip-2mu\scriptscriptstyle\calS}} \newcommand{\vs}{\mskip2mu}
+      \newcommand{\vvs}{\mskip1mu} \newfont{\tenbbb}{msbm10}% \newfont{\svnbbb}{msbm8}% %
+      \newcommand{\bbA}{\mbox{\tenbbb A\/}}% \newcommand{\bbB}{\mbox{\tenbbb B\/}}% \newcommand{\bbC}{\mbox{\tenbbb
+      C\/}}% \newcommand{\bbD}{\mbox{\tenbbb D\/}}% \newcommand{\bbE}{\mbox{\tenbbb E\/}}%
+      \newcommand{\bbF}{\mbox{\tenbbb F\/}}% \newcommand{\bbG}{\mbox{\tenbbb G\/}}% \newcommand{\bbH}{\mbox{\tenbbb
+      H\/}}% \newcommand{\bbI}{\mbox{\tenbbb I\/}}% \newcommand{\bbJ}{\mbox{\tenbbb J\/}}%
+      \newcommand{\bbK}{\mbox{\tenbbb K\/}}% \newcommand{\bbL}{\mbox{\tenbbb L\/}}% \newcommand{\bbM}{\mbox{\tenbbb
+      M\/}}% \newcommand{\bbN}{\mbox{\tenbbb N\/}}% \newcommand{\bbO}{\mbox{\tenbbb O\/}}%
+      \newcommand{\bbP}{\mbox{\tenbbb P\/}}% \newcommand{\bbQ}{\mbox{\tenbbb Q\/}}% \newcommand{\bbR}{\mbox{\tenbbb
+      R\/}}% \newcommand{\bbS}{\mbox{\tenbbb S\/}}% \newcommand{\bbT}{\mbox{\tenbbb T\/}}%
+      \newcommand{\bbU}{\mbox{\tenbbb U\/}}% \newcommand{\bbV}{\mbox{\tenbbb V\/}}% \newcommand{\bbW}{\mbox{\tenbbb
+      W\/}}% \newcommand{\bbX}{\mbox{\tenbbb X\/}}% \newcommand{\bbY}{\mbox{\tenbbb Y\/}}%
+      \newcommand{\bbZ}{\mbox{\tenbbb Z\/}}% \newcommand{\sbbG}{\mbox{\svnbbb G\/}}%
+      \newcommand{\bfvarpis}{\bfvarpi_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\bfsigmas}{\bfsigma_{\mskip-2mu\scriptscriptstyle\calS}}
+      \newcommand{\sigmas}{{\sigma_{\mskip-1mu\scriptscriptstyle\calS\mskip-3mu}}}
+      \newcommand{\zetas}{\xi_{\scriptscriptstyle\calS}} \newcommand{\sigmae}{\sigma_{\rm env}}
+      \newcommand{\xie}{\xi_{\rm env}} \newcommand{\sigmaA}{\sigma_{\scriptscriptstyle\calA_t}}
+      \newcommand{\xiA}{\xi_{\scriptscriptstyle\calA_t}} \newcommand{\xis}{\xi_{\scriptscriptstyle\calS}}
+      \newcommand{\tauc}{\tau_{\scriptscriptstyle\partial\calS}}
+      \newcommand{\varsigmac}{\varsigma_{\scriptscriptstyle\calC}} \newcommand{\Hs}{H_{\scriptscriptstyle\calS}}
+      \newcommand{\Ls}{\bfL_{\scriptscriptstyle\calS}} \newcommand{\atanh}{\mathop{}\!\text{arctanh}}
+      \newcommand{\csqphi}{\cot^2\mskip-4mu\varphi} \renewcommand{\thefootnote}{\fnsymbol{footnote}} $$ </div>
+
+
+
+
+      <!--slides start below-->
+ 
+      <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <!-- The title slide. -->
+      <div id='mainTitle'>
+
+        <!-- Example usage -->
+        <div class='slide' id='current'>
+
+          <h1> Geometry and Mechanics of Curves and Surfaces</h1>
+          <!-- <h2> This is a Subtitle </h2> -->
+          <br>
+          <h3> Vikash Chaurasia  <br>
+            <object data='logos/dragon_oist.svg' type='image/svg+xml' style='margin-top:0.5em;width:8em'></object><br>
+            <object data='logos/text.svg' type='image/svg+xml' style='width:32em'></object>
+          </h3>
+          <h3> 24 July, 2024 </h3>
+
+        </div>
+
+      </div>
+
+      <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <!-- The frame is shown on all numbered slides.
+It is a footer containing leftCornerText, footerImage, and the slide number on the right -->
+      <div id='frame'>
+
+        <!-- the text displayed in the lower left corner on all numbered slides -->
+        <p id='leftCornerText'> Vikash Chaurasia </p>
+
+        <!-- the image displayed at the bottom on all numbered slides -->
+        <object id='footerImage' data='logos/dragon_oist_text.svg' type='image/svg+xml'></object>
+
+      </div>
+      
+        <!-- Below the numbered slides start -->
+        <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+          <p class='title'> Outline </p>
+
+          <!-- Use the columns class to start a column environment. -->
+          <div class='columns'>
+
+            <!-- First column with specified width. -->
+            <div style='width:100%; font-size:0.8em'>
+              <ul>
+                <li>Introduction </li>
+                <li> Courses</li>
+                <li> Research works</li>
+                <li> Research plans at IIT Hyderabad</li>
+                <li> Courses at IIT Hyderabad </li>
+              </ul>
+            </div>
+
+          </div>
+       </div>
+      
+  
+
+       
+
+        
+ <div class="slide">
+  <p class='title'> Introduction
+  </p>
+  <div class="latex-content">
+    \begin{itemize}
+    \item B.Tech and M.Tech (Duel degree) &nbsp;&nbsp;  2007--2011
+          \begin{itemize}
+          \item  Department of Mechanical Engineering, IIT Kanpur
+          \item  M.Tech thesis: &nbsp;On Hamiltonian dynamics of a chain of rigid objects
+          \end{itemize}
+    \item Ph.D &nbsp;&nbsp;  2013--2018
+          \begin{itemize}
+          \item  With Prof. Yi-Chao Chen,   University of Houston
+          \item  Ph.D thesis: &nbsp;Variational Formulation of Charged Curves Confined to a Sphere
+          \end{itemize}
+    \item PostDoctoral Researcher &nbsp;&nbsp;  2018--2024
+          \begin{itemize}
+          \item  With Prof. Eliot Fried Mechanics and Materials Unit, OIST, Japan
+          \item  Research work: Bending and Mobility of unstrechable surfaces
+          \end{itemize}
+    
+    \item PostDoctoral Researcher &nbsp;&nbsp;  2024-- present
+          \begin{itemize}
+          \item  Department of BioMechanical Engineering, TU Delft, Netherlands
+           \end{itemize}
+
+    \end{itemize}
+    </div>
+ </div>
+     
+ <div class="slide">
+  <p class='title'> Courses
+  </p>
+  <div class="latex-content">
+    \begin{itemize}
+    \item M.Tech 
+          \begin{itemize}
+          \item Introduction to Finite Element Methods, 
+          Asymptotics and Perturbation methods,
+          Hamiltonian mechancis and symplectic algorithms, 
+          Introduction to Robotics  
+            \end{itemize}
+    \item Ph.D  
+          \begin{itemize}
+          \item Riemannian Geometry, Applied Mathematics, Variational Methods in mechanics,
+          Mechanics and Physics of Cell, Statistical Physics, Critical Phenomenon and Phase Transitions, 
+          Biological Physics, Electrodynamics. 
+          \end{itemize}
+       \end{itemize}
+    </div>
+ </div>
+ 
+
+
+
+    <!-- slide 4 -->
+    <div class='slide'> <!--@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+      <p class='title'> Parameterization</p>
+
+      <!-- Use the columns class to start a column environment. -->
+      <div class='columns'>
+
+        <!-- First column with specified width. -->
+        <div style='width:60%; font-size:0.8em'>
+
+          <div class="latex-content">
+          \begin{itemize}
+          \item parameterization:
+          <br>
+          <br>
+          \(
+           {\hat\bfx(s,\upsilon)
+          =s\bfe_1+\upsilon\mskip-1mu \bff(s)
+           }
+           \)
+          \item  rulings:
+          <br>
+          <br>
+          \(
+           { 
+          \bff(s)=\cos\frac{2\pi s}{p}\bfe_2+\sin\frac{2\pi s}{p}\bfe_3
+           }\)
+            \item parameter set:
+            <br>
+            <br>
+              
+            \(
+           { 
+          R=\{(s,\upsilon):0\le s\le\ell,-a\le\upsilon\le a\}}
+          \)
+          \item  number of turns:
+          <br>
+          <br>
+          \(
+          \boxed{ 
+          \nu=\frac{\ell}{|p|}>0}
+          \)
+             
+           \end{itemize}
+          
+          </div>
+
+        </div>
+
+        <div class='fill'>
+          <figure style="width: 100%; transform: rotate(270deg); transform-origin: center;">
+            <img src="images/helicoid_rev2.png" style="width: 85%;">
+             
+        </figure>
+        
+        </div>
+
+      </div>
+    
+    </div>
+
+     
+ 
+     
+
+  
+
+
+    
+  
+
+
+        <!-- scripts @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-->
+
+        <!-- the java script file provides navigation and other functionality -->
+        <script src='template.js'></script>
+ 
+
+</body>
+
+</html>
